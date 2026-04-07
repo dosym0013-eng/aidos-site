@@ -23,16 +23,29 @@
       position: relative;
     }
 
+    canvas#matrix {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      opacity: 0.18;
+    }
+
     body::before {
       content: "";
       position: fixed;
       inset: 0;
       background:
-        linear-gradient(rgba(0,255,136,0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0,255,136,0.04) 1px, transparent 1px);
-      background-size: 40px 40px;
+        linear-gradient(rgba(0,255,136,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,255,136,0.03) 1px, transparent 1px);
+      background-size: 38px 38px;
       pointer-events: none;
-      z-index: 0;
+      z-index: -1;
+      animation: gridMove 12s linear infinite;
+    }
+
+    @keyframes gridMove {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(38px); }
     }
 
     .glow {
@@ -41,9 +54,10 @@
       height: 500px;
       border-radius: 50%;
       background: radial-gradient(circle, rgba(0,255,136,0.12), transparent 60%);
-      filter: blur(25px);
-      z-index: 0;
+      filter: blur(28px);
+      z-index: -1;
       pointer-events: none;
+      animation: floatGlow 8s ease-in-out infinite;
     }
 
     .glow.one {
@@ -54,24 +68,31 @@
     .glow.two {
       bottom: -120px;
       right: -120px;
+      animation-delay: 2s;
+    }
+
+    @keyframes floatGlow {
+      0%, 100% { transform: translateY(0) translateX(0); }
+      50% { transform: translateY(-18px) translateX(12px); }
     }
 
     header {
       position: sticky;
       top: 0;
       z-index: 1000;
-      background: rgba(0, 0, 0, 0.92);
+      background: rgba(0, 0, 0, 0.88);
       border-bottom: 1px solid #00ff88;
       padding: 18px;
       backdrop-filter: blur(8px);
     }
 
     .logo {
-      font-size: 28px;
+      font-size: 30px;
       font-weight: bold;
       letter-spacing: 3px;
       text-shadow: 0 0 12px #00ff88;
       margin-bottom: 12px;
+      animation: pulseGlow 2.5s infinite;
     }
 
     nav {
@@ -89,12 +110,30 @@
       cursor: pointer;
       font-family: monospace;
       transition: 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    nav button::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(0,255,136,0.25), transparent);
+      transition: 0.5s;
+    }
+
+    nav button:hover::after {
+      left: 120%;
     }
 
     nav button:hover {
       background: #00ff88;
       color: black;
-      box-shadow: 0 0 15px #00ff88;
+      box-shadow: 0 0 18px #00ff88;
+      transform: translateY(-2px);
     }
 
     .hero {
@@ -105,25 +144,35 @@
       text-align: center;
       padding: 30px;
       position: relative;
-      z-index: 1;
       background:
-        radial-gradient(circle at center, rgba(0,255,136,0.12), transparent 40%),
-        linear-gradient(to bottom, #020404, #07110d, #020404);
+        radial-gradient(circle at center, rgba(0,255,136,0.10), transparent 40%),
+        linear-gradient(to bottom, rgba(2,4,4,0.85), rgba(7,17,13,0.85), rgba(2,4,4,0.9));
     }
 
     .hero-box {
-      max-width: 1000px;
+      max-width: 1050px;
       border: 1px solid #00ff88;
-      border-radius: 20px;
-      padding: 45px 28px;
-      background: rgba(0,0,0,0.45);
-      box-shadow: 0 0 25px rgba(0,255,136,0.15);
+      border-radius: 22px;
+      padding: 48px 28px;
+      background: rgba(0,0,0,0.55);
+      box-shadow: 0 0 28px rgba(0,255,136,0.14);
+      animation: fadeSlideUp 0.8s ease;
     }
 
     .hero h1 {
-      font-size: 56px;
-      margin-bottom: 18px;
+      font-size: 58px;
+      margin-bottom: 16px;
       text-shadow: 0 0 18px #00ff88;
+      animation: pulseGlow 2.4s infinite;
+    }
+
+    .hero-line {
+      width: 150px;
+      height: 3px;
+      margin: 0 auto 18px;
+      background: linear-gradient(90deg, transparent, #00ff88, transparent);
+      box-shadow: 0 0 14px #00ff88;
+      animation: floatSmall 2s ease-in-out infinite;
     }
 
     .typing {
@@ -138,7 +187,7 @@
       line-height: 1.8;
       color: #c7ffe0;
       margin-bottom: 25px;
-      max-width: 850px;
+      max-width: 860px;
       margin-left: auto;
       margin-right: auto;
     }
@@ -169,6 +218,7 @@
       background: #00ff88;
       color: black;
       box-shadow: 0 0 16px #00ff88;
+      transform: translateY(-2px) scale(1.02);
     }
 
     .stats {
@@ -189,7 +239,12 @@
       background: rgba(0,0,0,0.55);
       text-align: center;
       box-shadow: 0 0 18px rgba(0,255,136,0.1);
+      animation: floatSmall 4s ease-in-out infinite;
     }
+
+    .stat-box:nth-child(2) { animation-delay: 0.5s; }
+    .stat-box:nth-child(3) { animation-delay: 1s; }
+    .stat-box:nth-child(4) { animation-delay: 1.5s; }
 
     .stat-box h3 {
       font-size: 30px;
@@ -216,13 +271,13 @@
       border: 1px solid #00ff88;
       border-radius: 18px;
       overflow: hidden;
-      background: rgba(0,0,0,0.45);
-      box-shadow: 0 0 20px rgba(0,255,136,0.12);
+      background: rgba(0,0,0,0.48);
+      box-shadow: 0 0 22px rgba(0,255,136,0.12);
     }
 
     .window.active {
       display: block;
-      animation: fadeIn 0.35s ease;
+      animation: fadeSlideUp 0.45s ease;
     }
 
     .window-top {
@@ -272,9 +327,11 @@
     .info-grid,
     .faq-grid,
     .news-grid,
-    .tips-grid {
+    .tips-grid,
+    .project-grid,
+    .gallery {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 18px;
       margin-top: 18px;
     }
@@ -283,12 +340,14 @@
     .info-card,
     .faq-card,
     .news-card,
-    .tip-card {
+    .tip-card,
+    .project-card,
+    .gallery-box {
       border: 1px solid #00ff88;
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 18px;
       background: rgba(0,255,136,0.03);
-      transition: 0.3s;
+      transition: 0.35s;
     }
 
     .card:hover,
@@ -296,19 +355,49 @@
     .faq-card:hover,
     .news-card:hover,
     .tip-card:hover,
+    .project-card:hover,
+    .gallery-box:hover,
     .timeline-item:hover,
     .contact-item:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 0 18px rgba(0,255,136,0.15);
+      transform: translateY(-6px) scale(1.01);
+      box-shadow: 0 0 20px rgba(0,255,136,0.18);
     }
 
     .card h3,
     .info-card h3,
     .faq-card h3,
     .news-card h3,
-    .tip-card h3 {
+    .tip-card h3,
+    .project-card h3 {
       margin-bottom: 10px;
       font-size: 21px;
+    }
+
+    .gallery-box {
+      padding: 0;
+      overflow: hidden;
+      background: rgba(0,0,0,0.45);
+    }
+
+    .gallery-box img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      display: block;
+      border-bottom: 1px solid #00ff88;
+      transition: 0.45s;
+      filter: brightness(0.78);
+    }
+
+    .gallery-box:hover img {
+      transform: scale(1.07);
+      filter: brightness(1);
+    }
+
+    .gallery-text {
+      padding: 16px;
+      line-height: 1.7;
+      color: #e5fff1;
     }
 
     .timeline {
@@ -356,16 +445,27 @@
       right: 12px;
       bottom: 10px;
       font-size: 12px;
-      opacity: 0.25;
+      opacity: 0.28;
       z-index: 3;
       color: #9dffcb;
       pointer-events: none;
+      animation: pulseGlow 3s infinite;
     }
 
-    @keyframes fadeIn {
+    @keyframes pulseGlow {
+      0%,100% { text-shadow: 0 0 8px #00ff88, 0 0 16px #00ff88; }
+      50% { text-shadow: 0 0 16px #00ff88, 0 0 28px #00ff88; }
+    }
+
+    @keyframes floatSmall {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes fadeSlideUp {
       from {
         opacity: 0;
-        transform: translateY(12px);
+        transform: translateY(18px);
       }
       to {
         opacity: 1;
@@ -393,11 +493,16 @@
       .stats {
         margin-top: -30px;
       }
+
+      .gallery-box img {
+        height: 190px;
+      }
     }
   </style>
 </head>
 <body>
 
+  <canvas id="matrix"></canvas>
   <div class="glow one"></div>
   <div class="glow two"></div>
 
@@ -406,334 +511,234 @@
     <nav>
       <button onclick="showWindow('about')">Мен туралы</button>
       <button onclick="showWindow('features')">Мүмкіндіктер</button>
+      <button onclick="showWindow('gallery')">Галерея</button>
       <button onclick="showWindow('security')">Қауіпсіздік</button>
       <button onclick="showWindow('learning')">IT үйрену</button>
       <button onclick="showWindow('tips')">Пайдалы кеңес</button>
-      <button onclick="showWindow('mission')">Мақсат</button>
+      <button onclick="showWindow('projects')">Жобалар</button>
+      <button onclick="showWindow('updates')">Жаңартулар</button>
       <button onclick="showWindow('timeline')">Даму жолы</button>
       <button onclick="showWindow('faq')">Сұрақ-жауап</button>
       <button onclick="showWindow('contact')">Байланыс</button>
     </nav>
   </header>
-
   <section class="hero">
     <div class="hero-box">
       <h1>AIDOS BEISENBAI</h1>
-      <div class="typing" id="typingText"></div>
+      <div class="hero-line"></div>
+      <div class="typing" id="typing"></div>
       <p>
-        Сәлем. Бұл менің жеке сайтым. Бұл жерге мен өзіме қызық тақырыптарды,
-        технология мен IT туралы пайдалы ақпараттарды, қауіпсіздікке қатысты
-        кеңестерді және сайт жасау тәжірибемді жинап отырмын.
+        Бұл сайт — жай ғана бет емес. Бұл менің жеке жобам, тәжірибем және IT әлеміне деген қызығушылығым.
+        Мұнда сен пайдалы ақпарат, лайфхактар және даму идеяларын таба аласың.
       </p>
+
       <div class="hero-buttons">
-        <a href="#windows" onclick="showWindow('about')">МЕН ТУРАЛЫ</a>
-        <button onclick="showWindow('security')">ПАЙДАЛЫ АҚПАРАТ</button>
+        <a href="#about">Бастау</a>
+        <button onclick="showWindow('contact')">Байланыс</button>
       </div>
     </div>
   </section>
 
-  <section class="stats">
-    <div class="stat-box">
-      <h3>09</h3>
-      <p>Негізгі бөлім</p>
-    </div>
-    <div class="stat-box">
-      <h3>24/7</h3>
-      <p>Жүйе белсенді</p>
-    </div>
+  <div class="stats">
     <div class="stat-box">
       <h3>100%</h3>
-      <p>Жеке стиль</p>
+      <p>Жеке жоба</p>
+    </div>
+    <div class="stat-box">
+      <h3>IT</h3>
+      <p>Бағыт</p>
+    </div>
+    <div class="stat-box">
+      <h3>2026</h3>
+      <p>Жасалған жыл</p>
     </div>
     <div class="stat-box">
       <h3>∞</h3>
-      <p>Кеңейту мүмкіндігі</p>
+      <p>Даму мүмкіндігі</p>
     </div>
-  </section>
+  </div>
 
-  <div class="container" id="windows">
+  <div class="container">
 
-    <section class="window active" id="about">
+    <div id="about" class="window active">
       <div class="window-top">
         <div class="dots">
-          <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
         </div>
-        <div class="window-title">about_me.exe</div>
+        <div class="window-title">about.txt</div>
       </div>
       <div class="window-content">
         <h2>Мен туралы</h2>
         <p>
-          Менің атым — AIDOS BEISENBAI. Бұл сайтты өз стилімде жасап жатырмын.
-          Маған технология, әдемі дизайн, сайт жасау және жаңа нәрселерді үйрену ұнайды.
-        </p>
-        <p>
-          Бұл бетте мен пайдалы ақпараттарды жинап, өзіме қызық тақырыптарды
-          қарапайым әрі түсінікті түрде бөліскім келеді.
-        </p>
-        <p>
-          Сайттың мақсаты — жай әдемі көрініс емес, кірген адамға керек болатын
-          мәлімет беру және менің жеке жобам ретінде дамып отыру.
+          Менің атым — Aidos Beisenbai. Мен IT саласына қызығатын оқушымын.
+          Бұл сайтты өзім жасап шықтым. Мұнда мен өз білімімді, тәжірибемді
+          және пайдалы ақпараттарды бөлісемін.
         </p>
       </div>
-    </section>
+    </div>
 
-    <section class="window" id="features">
+    <div id="features" class="window">
       <div class="window-top">
         <div class="dots">
-          <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
         </div>
-        <div class="window-title">features.sys</div>
+        <div class="window-title">features.txt</div>
       </div>
       <div class="window-content">
-        <h2>Сайт мүмкіндіктері</h2>
+        <h2>Мүмкіндіктер</h2>
         <div class="cards">
           <div class="card">
-            <h3>Кибер дизайн</h3>
-            <p>Қара фон, жасыл неон түс, заманауи стиль және интерактив көрініс.</p>
+            <h3>💻 Web Dev</h3>
+            <p>HTML, CSS арқылы сайт жасау</p>
           </div>
           <div class="card">
-            <h3>Қазақша контент</h3>
-            <p>Барлық негізгі бөлімдер қазақ тілінде және түсінікті етіп жазылған.</p>
+            <h3>⚡ Жылдамдық</h3>
+            <p>Жеңіл және тез жүктеледі</p>
           </div>
           <div class="card">
-            <h3>Пайдалы ақпарат</h3>
-            <p>Қауіпсіздік, IT үйрену және күнделікті қолдануға болатын кеңестер бар.</p>
-          </div>
-          <div class="card">
-            <h3>Жеке жоба</h3>
-            <p>Бұл сайт — менің өз атыммен жасалған жеке жобам және ары қарай дами береді.</p>
+            <h3>🧠 Даму</h3>
+            <p>Өзіңді дамытуға арналған</p>
           </div>
         </div>
       </div>
-    </section>
+    </div>
 
-    <section class="window" id="security">
+    <div id="gallery" class="window">
       <div class="window-top">
         <div class="dots">
-          <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
         </div>
-        <div class="window-title">security.info</div>
+        <div class="window-title">gallery.txt</div>
       </div>
       <div class="window-content">
-        <h2>Киберқауіпсіздік туралы</h2>
-        <div class="info-grid">
-          <div class="info-card">
-            <h3>Қауіпсіз пароль</h3>
-            <p>Пароль күрделі болғаны дұрыс: әріп, сан және таңба аралассын. Бір парольді барлық жерде қолданбаған жөн.</p>
+        <h2>Галерея</h2>
+        <div class="gallery">
+          <div class="gallery-box">
+            <img src="https://picsum.photos/400/300?1">
+            <div class="gallery-text">Tech стиль</div>
           </div>
-          <div class="info-card">
-            <h3>Күдікті сілтеме</h3>
-            <p>Белгісіз жерден келген сілтемеге бірден кірмеген дұрыс. Алдымен оның қайдан келгенін тексеру керек.</p>
+          <div class="gallery-box">
+            <img src="https://picsum.photos/400/300?2">
+            <div class="gallery-text">Код әлемі</div>
           </div>
-          <div class="info-card">
-            <h3>Жеке мәлімет</h3>
-            <p>Құпия сөз, код, карта мәліметі сияқты ақпараттарды ешкімге жібермеу керек.</p>
-          </div>
-          <div class="info-card">
-            <h3>Екі қадамды қорғаныс</h3>
-            <p>Мүмкін болса, аккаунттарға қосымша қорғаныс қосқан дұрыс. Бұл аккаунт қауіпсіздігін күшейтеді.</p>
+          <div class="gallery-box">
+            <img src="https://picsum.photos/400/300?3">
+            <div class="gallery-text">Cyber vibe</div>
           </div>
         </div>
       </div>
-    </section>
+    </div>
 
-    <section class="window" id="learning">
+    <div id="security" class="window">
       <div class="window-top">
         <div class="dots">
-          <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
         </div>
-        <div class="window-title">learn_it.log</div>
+        <div class="window-title">security.txt</div>
       </div>
       <div class="window-content">
-        <h2>IT үйренуді неден бастауға болады?</h2>
-        <div class="info-grid">
-          <div class="info-card">
-            <h3>1-қадам: HTML</h3>
-            <p>HTML — сайттың қаңқасы. Алдымен тақырып, мәтін, батырма және бөлімдер жасауды үйренген дұрыс.</p>
-          </div>
-          <div class="info-card">
-            <h3>2-қадам: CSS</h3>
-            <p>CSS сайттың сыртқы көрінісін әдемілейді: түс, шрифт, өлшем, блоктар, анимация осы арқылы жасалады.</p>
-          </div>
-          <div class="info-card">
-            <h3>3-қадам: JavaScript</h3>
-            <p>JavaScript арқылы батырмаларға әрекет беруге, бөлімдерді ашуға және интерактив қосуға болады.</p>
-          </div>
-          <div class="info-card">
-            <h3>Ең маңыздысы — практика</h3>
-            <p>Кішкентай проекттер жасап отыру арқылы тезірек үйренуге болады. Бұл сайт соның бір мысалы.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="window" id="tips">
-      <div class="window-top">
-        <div class="dots">
-          <div class="dot"></div><div class="dot"></div><div class="dot"></div>
-        </div>
-        <div class="window-title">useful_tips.txt</div>
-      </div>
-      <div class="window-content">
-        <h2>Пайдалы кеңестер</h2>
-        <div class="tips-grid">
-          <div class="tip-card">
-            <h3>Телефонды тазалап тұр</h3>
-            <p>Артық файлдарды, пайдаланбайтын қолданбаларды және ескі жүктеулерді өшіріп тұрған пайдалы.</p>
-          </div>
-          <div class="tip-card">
-            <h3>Қолданбаны жаңарту</h3>
-            <p>Бағдарламаларды жаңартып отыру қауіпсіздік пен тұрақтылық үшін маңызды.</p>
-          </div>
-          <div class="tip-card">
-            <h3>Білмеген нәрсені зерттеу</h3>
-            <p>Кез келген жаңа терминді көрсең, асықпай түсініп алуға тырыс. Солай біртіндеп база жиналады.</p>
-          </div>
-          <div class="tip-card">
-            <h3>Күнде аздап үйрену</h3>
-            <p>Күніне аз уақыт бөлсең де, тұрақты түрде оқысаң, нәтиже жақсырақ болады.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="window" id="mission">
-      <div class="window-top">
-        <div class="dots">
-          <div class="dot"></div><div class="dot"></div><div class="dot"></div>
-        </div>
-        <div class="window-title">mission.txt</div>
-      </div>
-      <div class="window-content">
-        <h2>Сайттың мақсаты</h2>
+        <h2>Қауіпсіздік</h2>
         <p>
-          Бұл сайттың мақсаты — өзіме ұнайтын кибер стильді сақтай отырып,
-          адамдарға пайдалы болатын қарапайым әрі түсінікті ақпарат беру.
-        </p>
-        <p>
-          Сонымен бірге бұл менің жеке жобам, тәжірибем және өз қолыммен
-          жасап жатқан жұмысым екенін көрсету.
+          Интернетте қауіпсіздік өте маңызды. Белгісіз сілтемелерге кірме,
+          пароліңді ешкімге берме.
         </p>
       </div>
-    </section>
-
-    <section class="window" id="timeline">
+    </div>
+    <div id="faq" class="window">
       <div class="window-top">
         <div class="dots">
-          <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
         </div>
-        <div class="window-title">timeline.log</div>
-      </div>
-      <div class="window-content">
-        <h2>Даму жолы</h2>
-        <div class="timeline">
-          <div class="timeline-item">
-            <strong>1-кезең:</strong><br>
-            Сайттың алғашқы нұсқасы жасалды, негізгі көрініс пен басты экран дайын болды.
-          </div>
-          <div class="timeline-item">
-            <strong>2-кезең:</strong><br>
-            Батырмалар, бөлімдер және кибер стильдегі интерфейс қосылды.
-          </div>
-          <div class="timeline-item">
-            <strong>3-кезең:</strong><br>
-            Қазақша контент, пайдалы ақпараттар және жеке авторлық стиль енгізілді.
-          </div>
-          <div class="timeline-item">
-            <strong>4-кезең:</strong><br>
-            Болашақта сайтқа жаңа беттер, жаңалықтар және қосымша мүмкіндіктер қосуға болады.
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="window" id="faq">
-      <div class="window-top">
-        <div class="dots">
-          <div class="dot"></div><div class="dot"></div><div class="dot"></div>
-        </div>
-        <div class="window-title">faq.help</div>
+        <div class="window-title">faq.txt</div>
       </div>
       <div class="window-content">
         <h2>Сұрақ-жауап</h2>
         <div class="faq-grid">
           <div class="faq-card">
-            <h3>Бұл сайт кімге тиесілі?</h3>
-            <p>Бұл сайттың авторы — AIDOS BEISENBAI.</p>
+            <h3>Сайтты өзгерте аламын ба?</h3>
+            <p>Иә, кодты өзің қалағандай өзгерте аласың.</p>
           </div>
           <div class="faq-card">
-            <h3>Бұл сайтты өзгертуге бола ма?</h3>
-            <p>Иә, кейін мәтінін, бөлімдерін, атын және дизайнын өзгертуге болады.</p>
+            <h3>Бұл сайт тегін бе?</h3>
+            <p>Иә, GitHub Pages арқылы тегін орналастырылған.</p>
           </div>
           <div class="faq-card">
-            <h3>Бұл сайт пайдалы ма?</h3>
-            <p>Иә, ішінде қауіпсіздік, IT және күнделікті қолдануға болатын кеңестер жиналған.</p>
-          </div>
-          <div class="faq-card">
-            <h3>Бұл сайт әлі дамиды ма?</h3>
-            <p>Иә, бұл сайт болашақта тағы үлкейтіліп, жаңартылып отыра алады.</p>
+            <h3>Қалай үйренем?</h3>
+            <p>Практика жасап, код жазып үйренесің.</p>
           </div>
         </div>
       </div>
-    </section>
+    </div>
 
-    <section class="window" id="contact">
+    <div id="contact" class="window">
       <div class="window-top">
         <div class="dots">
-          <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
         </div>
-        <div class="window-title">contact.net</div>
+        <div class="window-title">contact.txt</div>
       </div>
       <div class="window-content">
         <h2>Байланыс</h2>
-        <div class="contact-list">
-          <div class="contact-item">Автор: AIDOS BEISENBAI</div>
-          <div class="contact-item">Жоба түрі: Жеке сайт</div>
-          <div class="contact-item">Бағыты: IT, пайдалы ақпарат, жеке даму</div>
-        </div>
+        <p>Telegram: @yourname</p>
+        <p>Instagram: @yourname</p>
+        <p>Email: yourmail@example.com</p>
       </div>
-    </section>
+    </div>
 
   </div>
 
   <footer>
-    © 2026 AIDOS BEISENBAI // Жеке сайт
+    © 2026 AIDOS BEISENBAI | CYBER WORLD
   </footer>
-
-  <div class="watermark">AIDOS BEISENBAI</div>
 
   <script>
     function showWindow(id) {
-      const windows = document.querySelectorAll('.window');
-      windows.forEach(win => win.classList.remove('active'));
-      const target = document.getElementById(id);
-      if (target) {
-        target.classList.add('active');
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+      let windows = document.querySelectorAll('.window');
+      windows.forEach(w => w.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
     }
 
-    const text = "AIDOS BEISENBAI // ЖЕКЕ САЙТ // IT ЖӘНЕ ПАЙДАЛЫ АҚПАРАТ";
-    const typingText = document.getElementById("typingText");
+    // typing effect
+    const text = "Мен — Aidos Beisenbai | Web Developer";
     let i = 0;
-
-    function typeEffect() {
-      if (typingText && i < text.length) {
-        typingText.innerHTML += text.charAt(i);
-       
-
-i++;
-        setTimeout(typeEffect, 45);
+    function typing() {
+      if (i < text.length) {
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typing, 50);
       }
     }
+    typing();
 
-    typeEffect();
+    // mouse glow
+    document.addEventListener("mousemove", e => {
+      const glow = document.createElement("div");
+      glow.style.position = "fixed";
+      glow.style.left = e.clientX + "px";
+      glow.style.top = e.clientY + "px";
+      glow.style.width = "5px";
+      glow.style.height = "5px";
+      glow.style.background = "#00ff88";
+      glow.style.borderRadius = "50%";
+      glow.style.pointerEvents = "none";
+      glow.style.boxShadow = "0 0 15px #00ff88";
+      document.body.appendChild(glow);
+
+      setTimeout(() => glow.remove(), 300);
+    });
   </script>
 
 </body>
 </html>
-
-
-
-
-
